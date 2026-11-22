@@ -9,6 +9,9 @@ extract: ## Extract jobs into the lake (SOURCE=remotive)
 silver: ## Build silver Parquet from today's bronze (SOURCE=remotive)
 	uv run python -m pipeline.run_silver_generator $(SOURCE)
 
+load: ## Load today's silver data into Warehouse (SOURCE=remotive)
+	uv run python -m pipeline.run_loader $(SOURCE)
+
 help:
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
 

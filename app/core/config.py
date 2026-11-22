@@ -24,6 +24,7 @@ class Settings(BaseSettings):
         "job-market-lake",
         pattern=r"^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
     )
+    warehouse_path: str = Field("data/warehouse.duckdb", min_length=1)
 
 
 @lru_cache
