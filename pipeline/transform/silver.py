@@ -9,6 +9,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from pipeline.models import JobPost
+from pipeline.transform.salary import parse_salary
 
 _SILVER_FIELDS: list["pa.Field[Any]"] = [
     pa.field("job_id", pa.string(), nullable=False),
@@ -81,8 +82,21 @@ def clean_job_posts(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     out["description_text"] = out["description_text"].map(html_to_text)
     out["tags"] = out["tags"].map(normalize_tags)
+    out = calculate_salary(out)
     out = out.sort_values("fetched_at").drop_duplicates("job_id", keep="last")
     return out.sort_values("posted_at", ascending=False).reset_index(drop=True)
+
+
+def calculate_salary(df: pd.DataFrame) -> pd.DataFrame:
+    out = df.copy()
+    missing = out["salary_min"].isna() & out["salary_max"].isna()
+    parsed = out.loc[missing, "salary_text"].map(parse_salary)
+    out.loc[missing, "salary_min"] = parsed.map(lambda s: s.min)
+    out.loc[missing, "salary_max"] = parsed.map(lambda s: s.max)
+    out.loc[missing, "currency"] = out.loc[missing, "currency"].fillna(
+        parsed.map(lambda s: s.currency)
+    )
+    return out
 
 
 def convert_to_parquet_bytes(df: pd.DataFrame) -> bytes:
