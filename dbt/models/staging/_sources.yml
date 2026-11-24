@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Tables written by the Python loader (pipeline/run_loader.py).
+    schema: raw
+    tables:
+      - name: jobs
+        description: One row per job posting, upserted by job_id.
+        columns:
+          - name: job_id
+            data_tests: [unique, not_null]
+      - name: pipeline_runs
+        description: One row per load run.

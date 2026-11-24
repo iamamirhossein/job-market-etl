@@ -1,4 +1,7 @@
-.PHONY: help install run test lint format typecheck check up down logs
+-include .env
+export
+
+.PHONY: help install run test lint format typecheck check up down logs extract silver load dbt docs
 
 PORT ?= 8585
 SOURCE ?= remotive
@@ -11,6 +14,13 @@ silver: ## Build silver Parquet from today's bronze (SOURCE=remotive)
 
 load: ## Load today's silver data into Warehouse (SOURCE=remotive)
 	uv run python -m pipeline.run_loader $(SOURCE)
+
+dbt: ## Build and test the dbt models in DuckDB
+	uv run dbt build --project-dir dbt --profiles-dir dbt
+
+docs: ## Generate and serve dbt docs on http://localhost:8080
+	uv run dbt docs generate --project-dir dbt --profiles-dir dbt
+	uv run dbt docs serve --project-dir dbt --profiles-dir dbt --port 8080
 
 help:
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'

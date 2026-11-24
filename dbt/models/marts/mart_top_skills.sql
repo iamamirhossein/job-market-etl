@@ -1,0 +1,9 @@
+select
+    skill,
+    count(distinct job_id) as job_count,
+    round(100.0 * count(distinct job_id)
+        / (select count(*) from {{ ref('stg_jobs') }}), 1) as pct_of_jobs,
+    round(median(salary_mid) filter (where currency = 'USD')) as median_salary_usd
+from {{ ref('fct_job_skills') }}
+group by skill
+order by job_count desc, skill

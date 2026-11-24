@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_job_skills
+    description: One row per job and skill (exploded tags).
+    columns:
+      - name: job_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_jobs')
+                field: job_id
+      - name: skill
+        data_tests: [not_null]
+
+  - name: mart_top_skills
+    description: Skill demand and median USD salary per skill.
+    columns:
+      - name: skill
+        data_tests: [unique, not_null]
+      - name: job_count
+        data_tests: [not_null]
+
+  - name: mart_salary_by_category
+    description: USD salary ranges per job category.
+    columns:
+      - name: category
+        data_tests: [unique, not_null]
