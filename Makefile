@@ -1,7 +1,7 @@
 -include .env
 export
 
-.PHONY: help install run test lint format typecheck check up down logs extract silver load dbt docs
+.PHONY: help install run test lint format typecheck check up down logs extract silver load dbt pipeline docs
 
 PORT ?= 8585
 SOURCE ?= remotive
@@ -17,6 +17,12 @@ load: ## Load today's silver data into Warehouse (SOURCE=remotive)
 
 dbt: ## Build and test the dbt models in DuckDB
 	uv run dbt build --project-dir dbt --profiles-dir dbt
+
+pipeline: ## Run the whole pipeline: extract -> silver -> load -> dbt (SOURCE=remotive)
+	$(MAKE) extract
+	$(MAKE) silver
+	$(MAKE) load
+	$(MAKE) dbt
 
 docs: ## Generate and serve dbt docs on http://localhost:8080
 	uv run dbt docs generate --project-dir dbt --profiles-dir dbt
