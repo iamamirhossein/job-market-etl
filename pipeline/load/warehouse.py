@@ -46,7 +46,7 @@ _MERGE = """
 MERGE INTO raw.jobs AS t
 USING (SELECT * FROM batch) AS s
 ON t.job_id = s.job_id
-WHEN MATCHED THEN UPDATE SET
+WHEN MATCHED AND s.fetched_at >= t.fetched_at THEN UPDATE SET
     title = s.title,
     company = s.company,
     location = s.location,
@@ -61,6 +61,8 @@ WHEN MATCHED THEN UPDATE SET
     posted_at = s.posted_at,
     fetched_at = s.fetched_at,
     last_seen_at = s.fetched_at
+WHEN MATCHED THEN UPDATE SET
+    first_seen_at = least(t.first_seen_at, s.fetched_at)
 WHEN NOT MATCHED THEN INSERT VALUES (
     s.job_id, s.source, s.source_job_id, s.source_url, s.title, s.company,
     s.location, s.country, s.category, s.salary_min, s.salary_max,
