@@ -60,7 +60,6 @@ The whole path runs with one command: `make pipeline`.
   warehouse such as Postgres or Snowflake.
 
 ## Tech stack
-## Tech stack
 
 **Pipeline:** Python 3.13 · httpx · tenacity · pydantic · pandas · pyarrow (Parquet) ·
 RustFS (S3-compatible) · DuckDB · dbt-core with dbt-duckdb
@@ -98,7 +97,6 @@ make check      # lint, type check, tests (same as CI)
 ```
 
 ### Running an extraction
-### Running the pipeline
 
 With the lake running (`docker compose up -d lake`):
 
