@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from app.core.config import get_settings
 from app.core.logging_config import setup_logging
 from pipeline.extract.base import BaseExtractor
+from pipeline.extract.himalayas import HimalayasExtractor
 from pipeline.extract.remotive import RemotiveExtractor
 from pipeline.lake.client import LakeClient
 from pipeline.lake.keys import generate_bronze_key
@@ -14,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 EXTRACTORS: dict[str, type[BaseExtractor]] = {
     RemotiveExtractor.source: RemotiveExtractor,
+    HimalayasExtractor.source: HimalayasExtractor,
 }
 
 

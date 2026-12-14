@@ -1,0 +1,115 @@
+{
+  "comments": "21/08/2026: Cursor pagination is now available and is the preferred way to page through the feed. Pass the nextCursor value from each response back as ?cursor=. It is faster than offset and will never return the same job twice. The offset parameter is deprecated and will be removed in a future release. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+  "updatedAt": 1797229725,
+  "offset": 0,
+  "limit": 3,
+  "totalCount": 126207,
+  "nextCursor": "MjAyNi0xMi0xNFQwNjoyODoyOS40NDkzMDJafDI2NDM4ODA",
+  "jobs": [
+    {
+      "title": "Wildcard Teammate",
+      "excerpt": "Love ChessMood but don’t see your dream role listed?",
+      "companyName": "ChessMood",
+      "companySlug": "chessmood",
+      "companyLogo": "",
+      "employmentType": "Full Time",
+      "minSalary": null,
+      "maxSalary": null,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Mid-level"
+      ],
+      "currency": null,
+      "locationRestrictions": [
+        "Armenia"
+      ],
+      "timezoneRestrictions": [
+        4
+      ],
+      "categories": [
+        "General-Applications",
+        "Wildcard-Teammate"
+      ],
+      "parentCategories": [],
+      "description": "<p>Love <a href=\"https://himalayas.app/companies/chessmood\">ChessMood</a> but don’t see your dream role listed?</p><p>No worries. It might not exist <em>yet</em>, or maybe you’re the one who’s going t",
+      "pubDate": 1797229725,
+      "expiryDate": 1802413724,
+      "applicationLink": "https://himalayas.app/companies/chessmood/jobs/wildcard-teammate?utm_source=api",
+      "guid": "https://himalayas.app/companies/chessmood/jobs/wildcard-teammate"
+    },
+    {
+      "title": "M3 Cloudsuite Integration Architect",
+      "excerpt": "We are seeking a seasoned integration architect with deep expertise in Infor M3 Cloudsuite.",
+      "companyName": "Columbus",
+      "companySlug": "columbus",
+      "companyLogo": "https://cdn-images.himalayas.app/cpyhjz66hc6f7tqkrji9gtsbmrcz",
+      "employmentType": "Full Time",
+      "minSalary": 60,
+      "maxSalary": 80,
+      "salaryPeriod": "hourly",
+      "seniority": [
+        "Senior"
+      ],
+      "currency": "USD",
+      "locationRestrictions": [
+        "United States"
+      ],
+      "timezoneRestrictions": [
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        14
+      ],
+      "categories": [
+        "Integration-Architect",
+        "ERP-Integration-Consultant",
+        "Integration-Consultant",
+        "M3-Integration-Consultant"
+      ],
+      "parentCategories": [],
+      "description": "<p>We are seeking a seasoned integration architect with deep expertise in Infor M3 Cloudsuite. As an integration architect, you will be responsible for designing, developing, implementing, and support",
+      "pubDate": 1797229716,
+      "expiryDate": 1802413716,
+      "applicationLink": "https://himalayas.app/companies/columbus/jobs/m3-cloudsuite-integration-architect?utm_source=api",
+      "guid": "https://himalayas.app/companies/columbus/jobs/m3-cloudsuite-integration-architect"
+    },
+    {
+      "title": "",
+      "excerpt": "¿Te apasionan los viajes🛫, la cultura🗽, el ocio🎡 y tienes ganas de participar en el crecimiento de la empresa Nº 1 en actividades, excursiones y tours en español por todo el mundo?",
+      "companyName": "Civitatis",
+      "companySlug": "civitatis",
+      "companyLogo": "https://cdn-images.himalayas.app/ts9ufly1jqz29p3jju6h0x0oas4g",
+      "employmentType": "Full Time",
+      "minSalary": null,
+      "maxSalary": null,
+      "salaryPeriod": "annual",
+      "seniority": [
+        "Mid-level"
+      ],
+      "currency": null,
+      "locationRestrictions": [
+        "Colombia"
+      ],
+      "timezoneRestrictions": [
+        -5
+      ],
+      "categories": [
+        "Account-Manager",
+        "B2B-Account-Manager",
+        "Travel-Account-Manager",
+        "Sales-Manager"
+      ],
+      "parentCategories": [
+        "Sales"
+      ],
+      "description": "<p>¿Te apasionan los viajes🛫, la cultura🗽, el ocio🎡 y tienes ganas de participar en el crecimiento de la empresa Nº 1 en actividades, excursiones y tours en español por todo el mundo? Somos un equipo ",
+      "pubDate": 1797229709,
+      "expiryDate": 1802413709,
+      "applicationLink": "https://himalayas.app/companies/civitatis/jobs/travel-agencies-account-manager?utm_source=api",
+      "guid": "https://himalayas.app/companies/civitatis/jobs/travel-agencies-account-manager"
+    }
+  ]
+}

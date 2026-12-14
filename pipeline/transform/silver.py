@@ -91,8 +91,8 @@ def calculate_salary(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     missing = out["salary_min"].isna() & out["salary_max"].isna()
     parsed = out.loc[missing, "salary_text"].map(parse_salary)
-    out.loc[missing, "salary_min"] = parsed.map(lambda s: s.min)
-    out.loc[missing, "salary_max"] = parsed.map(lambda s: s.max)
+    out.loc[missing, "salary_min"] = parsed.map(lambda s: s.min).astype("float64")
+    out.loc[missing, "salary_max"] = parsed.map(lambda s: s.max).astype("float64")
     out.loc[missing, "currency"] = out.loc[missing, "currency"].fillna(
         parsed.map(lambda s: s.currency)
     )

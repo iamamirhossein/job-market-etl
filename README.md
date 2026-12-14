@@ -183,12 +183,16 @@ is at http://localhost:9001/rustfs/console/ when running with Docker.
 | Source | Access | Notes |
 | ------ | ------ | ----- |
 | [Remotive](https://remotive.com) | Public API, no key | Small curated feed (about 15 remote jobs), delayed by 24 hours |
+| [Himalayas](https://himalayas.app) | Public API, no key | Large remote-jobs feed; we fetch up to 500 jobs per run with cursor pagination |
 
 Job data is provided by [Remotive](https://remotive.com), and every posting
 keeps a link back to its original page on remotive.com. Postings are only used
 for analytics in this project and are not republished.
 Remotive is a small feed, so the analytics below are a demonstration of the
 pipeline, not market research. Adzuna is the next source, for real volume.
+
+Job data is also provided by [Himalayas](https://himalayas.app). Postings link
+to their Himalayas application page and are not passed on to other job boards.
 
 ## Project layout
 
