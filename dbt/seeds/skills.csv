@@ -1,0 +1,46 @@
+skill,skill_group,pattern
+python,language,python
+java,language,java
+javascript,language,javascript|js
+typescript,language,typescript
+go,language,golang|go developer|go engineer
+rust,language,rust
+c#,language,c#
+c++,language,c\+\+
+php,language,php
+ruby,language,ruby
+kotlin,language,kotlin
+swift,language,swift
+scala,language,scala
+sql,language,sql
+react,frontend,react|reactjs|react\.js
+angular,frontend,angular
+vue,frontend,vue|vuejs|vue\.js
+next.js,frontend,next\.?js
+node.js,backend,node\.?js
+django,backend,django
+fastapi,backend,fastapi
+flask,backend,flask
+spring,backend,spring boot|spring framework
+rails,backend,rails|ruby on rails
+.net,backend,\.net|dotnet
+aws,cloud,aws|amazon web services
+azure,cloud,azure
+gcp,cloud,gcp|google cloud
+docker,devops,docker
+kubernetes,devops,kubernetes|k8s
+terraform,devops,terraform
+ci/cd,devops,ci/cd|cicd|continuous integration
+linux,devops,linux
+postgresql,database,postgres|postgresql
+mysql,database,mysql
+mongodb,database,mongodb|mongo
+redis,database,redis
+snowflake,data,snowflake
+spark,data,spark|pyspark
+airflow,data,airflow
+dbt,data,dbt
+kafka,data,kafka
+pandas,data,pandas
+machine learning,ai,machine learning|ml engineer
+llm,ai,llm|llms|large language model

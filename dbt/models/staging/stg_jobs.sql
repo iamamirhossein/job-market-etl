@@ -16,6 +16,7 @@ select
         else coalesce(salary_min, salary_max)
     end as salary_mid,
     tags,
+    description_text,
     len(tags) as tag_count,
     posted_at,
     cast(posted_at as date) as posted_date,

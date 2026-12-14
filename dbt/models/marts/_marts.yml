@@ -12,7 +12,12 @@ models:
                 to: ref('stg_jobs')
                 field: job_id
       - name: skill
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('skills')
+                field: skill
 
   - name: mart_top_skills
     description: Skill demand and median USD salary per skill.

@@ -1,0 +1,17 @@
+version: 2
+
+seeds:
+  - name: skills
+    description: >
+      The skill dictionary: one row per skill, with a regular expression of the
+      ways it is written. Matched against title, tags and description.
+    columns:
+      - name: skill
+        data_tests: [unique, not_null]
+      - name: skill_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [language, frontend, backend, cloud, devops, database, data, ai]
+      - name: pattern
+        data_tests: [not_null]
