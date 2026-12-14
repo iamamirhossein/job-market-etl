@@ -58,6 +58,10 @@ The whole path runs with one command: `make pipeline`.
   but allows one writer at a time, so the API uses short read-only
   connections. At larger scale the same dbt project would run on a server
   warehouse such as Postgres or Snowflake.
+- **Orchestrated with Airflow.** A daily DAG runs both sources in parallel,
+  retries failed tasks, and uses a one-slot pool because DuckDB allows a single
+  writer. Backfills skip extraction (APIs only return today's jobs) and rebuild
+  past days from the raw data in the lake.
 
 ## Tech stack
 
@@ -228,7 +232,7 @@ tests/        pytest suite
 - [x] DuckDB warehouse with idempotent, order-independent `MERGE` loads
 - [x] dbt staging and marts with data tests and docs
 - [x] Analytics API and one-command pipeline (`make pipeline`)
-- [ ] Adzuna extractor (more volume, several countries)
+- [x] Himalayas extractor (more volume, several countries)
 - [ ] Skill dictionary, seniority, freshness checks
-- [ ] Airflow orchestration
+- [x] Airflow orchestration
 - [ ] Streamlit dashboard
