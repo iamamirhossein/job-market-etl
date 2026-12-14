@@ -31,7 +31,7 @@ def top_skills(
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> list[SkillStat]:
     raw_query = """
-        select skill, job_count, pct_of_jobs, median_salary_usd
+        select skill, job_count, pct_of_jobs, median_salary_usd, salary_sample_size
         from marts.mart_top_skills
         order by job_count desc, skill
         limit ?

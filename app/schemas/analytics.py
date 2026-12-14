@@ -6,6 +6,7 @@ class SkillStat(BaseModel):
     job_count: int
     pct_of_jobs: float
     median_salary_usd: float | None
+    salary_sample_size: int
 
 
 class CategorySalary(BaseModel):
